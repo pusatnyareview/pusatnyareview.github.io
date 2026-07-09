@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loading...</title>
+
+<style>
+html,body{
+    margin:0;
+    width:100%;
+    height:100%;
+    background:#111;
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+}
+
+.loading{
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:#fff;
+}
+
+.spinner{
+    width:52px;
+    height:52px;
+    border:5px solid rgba(255,255,255,.25);
+    border-top:5px solid #fff;
+    border-radius:50%;
+    animation:spin .8s linear infinite;
+}
+
+@keyframes spin{
+    to{transform:rotate(360deg);}
+}
+
+p{
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="loading">
+    <div class="spinner"></div>
+    <p>Loading...</p>
+</div>
+
+<script>
+
+const desktopURL = "https://vidara.so/v/K4Wq3L8xeHT7";
+
+const mobileURL = {
+
+    "fashion-pria":
+        "https://s.shopee.co.id/6ffYGr3vKC",
+
+    "fashion-wanita":
+        "https://s.shopee.co.id/6pyyTA3HzF",
+
+    "gadget":
+        "https://s.shopee.co.id/70IOfT2eeI",
+
+    "home-living":
+        "https://s.shopee.co.id/7Aborm21JL",
+
+    "kesehatan":
+        "https://s.shopee.co.id/7KvF451NyO",
+
+    "makanan":
+        "https://s.shopee.co.id/6AjHg1pzwG",
+
+    "beauty":
+        "https://s.shopee.co.id/60PrTiqdHF"
+
+};
+
+function isMobile(){
+    return /Android|iPhone|iPad|iPod|Mobile|Opera Mini|IEMobile/i.test(navigator.userAgent)
+        || (navigator.maxTouchPoints > 1 && window.innerWidth < 1024);
+}
+
+const params = new URLSearchParams(window.location.search);
+const category = (params.get("cat") || "fashion-pria").toLowerCase();
+
+setTimeout(() => {
+
+    if (isMobile()) {
+
+        window.location.replace(
+            mobileURL[category] || mobileURL["fashion-pria"]
+        );
+
+    } else {
+
+        window.location.replace(desktopURL);
+
+    }
+
+}, 100);
+
+</script>
+
+</body>
+</html>
